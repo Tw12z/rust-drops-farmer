@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Rust Drops Farmer",
+  "version": "1.0.0",
+  "description": "Auto-farm Rust drops on Twitch and Kick",
+  "permissions": ["storage", "alarms", "tabs", "notifications"],
+  "host_permissions": [
+    "https://www.twitch.tv/*",
+    "https://gql.twitch.tv/*",
+    "https://kick.com/*",
+    "https://kick.com/api/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.twitch.tv/*"],
+      "js": ["content/twitch.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://kick.com/*"],
+      "js": ["content/kick.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
