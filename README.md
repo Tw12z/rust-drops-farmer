@@ -25,7 +25,7 @@ No build step required — this is a plain vanilla JS extension.
 
 **1. Clone the repo**
 ```bash
-git clone https://github.com/YOUR_USERNAME/rust-drops-farmer.git
+git clone https://github.com/Tw12z/rust-drops-farmer.git
 ```
 
 **2. Generate icons** (one-time, requires Node.js)
